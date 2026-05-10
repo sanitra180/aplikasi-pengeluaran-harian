@@ -22,6 +22,10 @@ def init_db():
     conn.close()
 
 
+# otomatis membuat database saat Railway menjalankan app
+init_db()
+
+
 @app.route('/')
 def index():
     conn = sqlite3.connect('expenses.db')
@@ -96,5 +100,4 @@ def time():
 
 
 if __name__ == '__main__':
-    init_db()
     app.run(debug=True)
